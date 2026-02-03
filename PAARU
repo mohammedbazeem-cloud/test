@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paaru 💖</title>
+
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ff758c, #ff7eb3);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-family: 'Comic Sans MS', cursive;
+    overflow: hidden;
+  }
+
+  .card {
+    background: white;
+    padding: 25px;
+    border-radius: 25px;
+    text-align: center;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.3);
+    animation: pop 1s ease;
+    max-width: 90%;
+    z-index: 2;
+  }
+
+  h1 {
+    color: hotpink;
+  }
+
+  button {
+    padding: 12px 22px;
+    font-size: 16px;
+    border: none;
+    border-radius: 12px;
+    margin: 10px;
+    cursor: pointer;
+  }
+
+  #yes {
+    background: hotpink;
+    color: white;
+    animation: bounce 1.2s infinite;
+  }
+
+  #no {
+    background: lightgray;
+    position: absolute;
+  }
+
+  @keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  @keyframes pop {
+    from { transform: scale(0); }
+    to { transform: scale(1); }
+  }
+
+  .heart {
+    position: absolute;
+    color: red;
+    font-size: 22px;
+    animation: float 6s linear infinite;
+    opacity: 0.9;
+  }
+
+  @keyframes float {
+    from {
+      transform: translateY(100vh) scale(0.6);
+    }
+    to {
+      transform: translateY(-10vh) scale(1.2);
+    }
+  }
+
+  .name-hearts {
+    position: absolute;
+    top: 15%;
+    width: 100%;
+    text-align: center;
+    font-size: 28px;
+    letter-spacing: 8px;
+    animation: glow 2s infinite alternate;
+  }
+
+  @keyframes glow {
+    from { color: #fff; }
+    to { color: hotpink; }
+  }
+</style>
+</head>
+
+<body>
+
+<!-- Romantic Music -->
+<audio autoplay loop>
+  <source src="https://cdn.pixabay.com/audio/2022/03/15/audio_3e3a6cbb0c.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Hearts spelling PAARU -->
+<div class="name-hearts">
+  💖 P 💖 A 💖 A 💖 R 💖 U 💖
+</div>
+
+<div class="card">
+  <h1>Hey Paaru 💕</h1>
+  <p>You make my heart skip beats like bad Wi-Fi 🥹</p>
+  <h3>Will you be my Valentine? 💘</h3>
+
+  <button id="yes" onclick="yesClick()">YES 💖</button>
+  <button id="no" onmouseover="moveNo()">NO 😝</button>
+</div>
+
+<script>
+  function yesClick() {
+    document.body.innerHTML = `
+      <div style="color:white; text-align:center; padding:20px;">
+        <h1>YAYYYY PAARU 😍💖</h1>
+        <p>You just made my heart yours forever 💞</p>
+        <h2>Happy Valentine’s Day 💌</h2>
+      </div>
+    `;
+  }
+
+  function moveNo() {
+    const no = document.getElementById("no");
+    no.style.left = Math.random() * 250 + "px";
+    no.style.top = Math.random() * 200 + "px";
+  }
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.fontSize = Math.random() * 20 + 15 + "px";
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }
+
+  setInterval(createHeart, 350);
+</script>
+
+</body>
+</html>
